@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Srikanth K. — Enterprise AI OS Architect. Insights on AI Governance, Security, AI FinOps, and Operationalizing AI at scale.">
+<meta property="og:title" content="Enterprise AI OS — Srikanth K.">
+<meta property="og:description" content="The management layer for enterprise AI: governance, security, cost control, and agent orchestration.">
+<title>Enterprise AI OS — Srikanth K.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════════════════
+   TOKENS
+══════════════════════════════════════════════ */
+:root {
+  --blue: #1B4FE3;
+  --blue-deep: #1240C0;
+  --blue-pale: #EAF1FE;
+  --ink: #0B1220;
+  --ink-mid: #2D3748;
+  --grey: #5A6472;
+  --grey-soft: #8A949E;
+  --line: #E4E8EF;
+  --bg: #F5F7FA;
+  --white: #FFFFFF;
+  --nav-h: 68px;
+  --max: 1160px;
+}
+
+/* ══════════════════════════════════════════════
+   RESET & BASE
+══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Manrope', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* ══════════════════════════════════════════════
+   NAV
+══════════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--nav-h);
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center;
+}
+.nav-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+}
+.nav-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 800; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: -.3px;
+}
+.nav-name {
+  font-weight: 800; font-size: 16px; color: var(--ink); letter-spacing: -.3px;
+}
+.nav-tagline {
+  font-size: 11px; color: var(--grey); font-weight: 500; margin-top: 1px;
+  letter-spacing: .2px;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 13.5px; font-weight: 600; color: var(--grey);
+  transition: color .2s;
+  letter-spacing: .1px;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--blue); }
+.nav-cta {
+  background: var(--blue); color: #fff !important;
+  padding: 8px 18px; border-radius: 9px;
+  font-size: 13px !important; font-weight: 700 !important;
+  transition: background .2s !important;
+}
+.nav-cta:hover { background: var(--blue-deep) !important; color: #fff !important; }
+
+/* ══════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════ */
+.hero {
+  margin-top: var(--nav-h);
+  padding: 90px 24px 80px;
+  max-width: var(--max);
+  margin-left: auto; margin-right: auto;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 60px;
+  align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--blue);
+  background: var(--blue-pale); border: 1px solid #c8d9fb;
+  padding: 6px 14px; border-radius: 100px;
+  margin-bottom: 22px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 7px; height: 7px; border-radius: 50%; background: var(--blue);
+}
+.hero-h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.08;
+  color: var(--ink);
+  letter-spacing: -.5px;
+  margin-bottom: 20px;
+}
+.hero-h1 em {
+  font-style: italic;
+  color: var(--blue);
+}
+.hero-sub {
+  font-size: 17px; color: var(--grey); line-height: 1.65;
+  max-width: 560px;
+  font-weight: 500;
+  margin-bottom: 36px;
+}
+.hero-actions {
+  display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+}
+.btn-primary {
+  background: var(--blue); color: #fff;
+  padding: 13px 26px; border-radius: 11px;
+  font-weight: 700; font-size: 14.5px;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: background .2s, transform .15s;
+  letter-spacing: -.1px;
+}
+.btn-primary:hover { background: var(--blue-deep); transform: translateY(-1px); }
+.btn-secondary {
+  border: 1.5px solid var(--line); color: var(--ink);
+  padding: 12px 22px; border-radius: 11px;
+  font-weight: 600; font-size: 14px;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: border-color .2s, background .2s;
+  background: var(--white);
+}
+.btn-secondary:hover { border-color: var(--blue); background: var(--blue-pale); }
+
+/* Author card in hero */
+.hero-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 8px 40px rgba(11,18,32,.08);
+  position: relative;
+  overflow: hidden;
+}
+.hero-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--blue);
+  border-radius: 20px 20px 0 0;
+}
+.hcard-avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--blue-deep));
+  color: #fff; font-weight: 900; font-size: 26px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+.hcard-name {
+  font-weight: 800; font-size: 21px; color: var(--ink); letter-spacing: -.4px;
+}
+.hcard-role {
+  font-size: 13px; color: var(--grey); font-weight: 500; margin-top: 6px; line-height: 1.5;
+}
+.hcard-divider {
+  height: 1px; background: var(--line); margin: 20px 0;
+}
+.hcard-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.hstat {
+  text-align: center;
+}
+.hstat-n {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px; color: var(--blue); line-height: 1;
+}
+.hstat-l {
+  font-size: 11px; font-weight: 600; color: var(--grey); margin-top: 3px;
+  letter-spacing: .3px; text-transform: uppercase;
+}
+.hcard-links {
+  display: flex; gap: 10px; margin-top: 20px;
+}
+.hcard-link {
+  flex: 1; text-align: center;
+  padding: 9px 10px; border-radius: 9px;
+  font-size: 12px; font-weight: 700; letter-spacing: .1px;
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  transition: all .2s;
+}
+.hcard-link:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-pale); }
+.hcard-link.solid {
+  background: var(--blue); color: #fff; border-color: var(--blue);
+}
+.hcard-link.solid:hover { background: var(--blue-deep); }
+
+/* ══════════════════════════════════════════════
+   SERIES STRIP
+══════════════════════════════════════════════ */
+.series-strip {
+  background: var(--ink);
+  padding: 18px 24px;
+  overflow: hidden;
+}
+.series-inner {
+  max-width: var(--max); margin: 0 auto;
+  display: flex; align-items: center; gap: 18px;
+}
+.series-label {
+  font-size: 11px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase;
+  color: var(--blue); white-space: nowrap; flex-shrink: 0;
+}
+.series-ticker {
+  display: flex; gap: 10px; overflow: hidden; position: relative;
+  flex: 1;
+}
+.series-ticker::before, .series-ticker::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 40px; z-index: 2;
+}
+.series-ticker::before { left: 0; background: linear-gradient(90deg, var(--ink), transparent); }
+.series-ticker::after { right: 0; background: linear-gradient(270deg, var(--ink), transparent); }
+.ticker-track {
+  display: flex; gap: 10px;
+  animation: ticker 30s linear infinite;
+  white-space: nowrap;
+}
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-item {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.55);
+  flex-shrink: 0;
+}
+.ticker-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+
+/* ══════════════════════════════════════════════
+   CONTENT SECTIONS
+══════════════════════════════════════════════ */
+.section-wrap {
+  max-width: var(--max); margin: 0 auto; padding: 0 24px;
+}
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 32px; padding-top: 64px;
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 30px; color: var(--ink); letter-spacing: -.4px;
+}
+.section-all {
+  font-size: 13px; font-weight: 700; color: var(--blue);
+  display: flex; align-items: center; gap: 5px;
+}
+.section-all:hover { text-decoration: underline; }
+
+/* Featured post */
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 60px;
+}
+.post-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px;
+  transition: box-shadow .25s, transform .2s, border-color .2s;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.post-card:hover {
+  box-shadow: 0 12px 48px rgba(11,18,32,.1);
+  transform: translateY(-3px);
+  border-color: #d0daf8;
+}
+.post-card.featured {
+  grid-column: span 2;
+  display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: center;
+  padding: 40px;
+}
+.post-card.featured::after {
+  content: '';
+  position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+  background: var(--blue);
+  border-radius: 16px 0 0 16px;
+}
+.post-day-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--blue); background: var(--blue-pale);
+  padding: 4px 12px; border-radius: 6px;
+  margin-bottom: 14px;
+}
+.post-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px; color: var(--ink); line-height: 1.2; letter-spacing: -.3px;
+  margin-bottom: 12px;
+}
+.post-card.featured .post-title { font-size: 30px; margin-bottom: 14px; }
+.post-excerpt {
+  font-size: 14px; color: var(--grey); line-height: 1.65; font-weight: 500;
+}
+.post-card.featured .post-excerpt { font-size: 15.5px; }
+.post-meta {
+  display: flex; align-items: center; gap: 14px; margin-top: 20px;
+  font-size: 12px; font-weight: 600; color: var(--grey-soft);
+}
+.post-meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--line); }
+.post-tags {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px;
+}
+.tag {
+  font-size: 11.5px; font-weight: 700; color: var(--blue);
+  background: var(--blue-pale); border: 1px solid #d0daf8;
+  padding: 4px 10px; border-radius: 6px; letter-spacing: .1px;
+}
+.tag.dark { background: var(--ink); color: rgba(255,255,255,.7); border-color: rgba(255,255,255,.1); }
+
+/* Featured visual panel */
+.feat-visual {
+  background: var(--ink);
+  border-radius: 14px;
+  padding: 28px;
+  position: relative; overflow: hidden;
+}
+.feat-visual::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(27,79,227,.4), transparent 70%);
+}
+.feat-visual-title {
+  font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+  color: rgba(255,255,255,.4); margin-bottom: 16px;
+}
+.feat-stat {
+  font-family: 'DM Serif Display', serif;
+  font-size: 48px; color: #fff; line-height: 1;
+}
+.feat-stat-label {
+  font-size: 13px; font-weight: 600; color: rgba(255,255,255,.5); margin-top: 6px; line-height: 1.4;
+}
+.feat-divider { height: 1px; background: rgba(255,255,255,.1); margin: 20px 0; }
+.feat-pills {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.feat-pill {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.7);
+}
+.feat-pill-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--blue); flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════
+   14-DAY SERIES GRID
+══════════════════════════════════════════════ */
+.series-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 60px;
+}
+.series-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 14px;
+  transition: all .2s;
+  cursor: pointer;
+  position: relative;
+}
+.series-card:hover {
+  border-color: var(--blue); background: var(--blue-pale);
+  transform: translateY(-2px);
+}
+.series-card.done {
+  border-color: var(--blue);
+}
+.series-card.done::after {
+  content: '✓';
+  position: absolute; top: 8px; right: 10px;
+  font-size: 10px; font-weight: 800; color: var(--blue);
+}
+.series-card.active {
+  background: var(--blue); border-color: var(--blue);
+}
+.sc-day {
+  font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--grey-soft); margin-bottom: 8px;
+}
+.series-card.active .sc-day { color: rgba(255,255,255,.65); }
+.sc-title {
+  font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.35;
+}
+.series-card.active .sc-title { color: #fff; }
+.series-card.done .sc-title { color: var(--blue); }
+
+/* ══════════════════════════════════════════════
+   PILLARS SECTION
+══════════════════════════════════════════════ */
+.pillars-section {
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 60px 24px;
+  margin-bottom: 0;
+}
+.pillars-inner { max-width: var(--max); margin: 0 auto; }
+.pillars-intro {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+  margin-bottom: 48px;
+}
+.pillars-intro-text { }
+.pillars-kicker {
+  font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 14px;
+}
+.pillars-h {
+  font-family: 'DM Serif Display', serif;
+  font-size: 34px; color: var(--ink); line-height: 1.1; letter-spacing: -.4px;
+  margin-bottom: 16px;
+}
+.pillars-p {
+  font-size: 15px; color: var(--grey); line-height: 1.7; font-weight: 500;
+}
+.pillars-quote {
+  background: var(--ink); border-radius: 16px; padding: 28px 30px;
+  position: relative; overflow: hidden;
+}
+.pillars-quote::before {
+  content: '"';
+  position: absolute; top: -10px; left: 16px;
+  font-family: 'DM Serif Display', serif;
+  font-size: 100px; color: rgba(27,79,227,.3); line-height: 1;
+}
+.pq-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: 19px; color: #fff; line-height: 1.45; position: relative; z-index: 1;
+}
+.pq-attr {
+  font-size: 12px; font-weight: 600; color: rgba(255,255,255,.4);
+  margin-top: 14px;
+}
+.pillars-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+}
+.pillar-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 18px;
+  transition: all .2s;
+}
+.pillar-card:hover {
+  border-color: var(--blue); background: var(--blue-pale);
+  transform: translateY(-2px);
+}
+.pillar-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--blue); display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+}
+.pillar-name {
+  font-weight: 800; font-size: 14.5px; color: var(--ink); margin-bottom: 6px;
+}
+.pillar-desc {
+  font-size: 12.5px; color: var(--grey); line-height: 1.55; font-weight: 500;
+}
+
+/* ══════════════════════════════════════════════
+   NEWSLETTER SECTION
+══════════════════════════════════════════════ */
+.newsletter-section {
+  padding: 64px 24px;
+  max-width: var(--max); margin: 0 auto;
+}
+.newsletter-card {
+  background: var(--ink);
+  border-radius: 24px;
+  padding: 52px 60px;
+  display: grid; grid-template-columns: 1fr 380px; gap: 48px; align-items: center;
+  position: relative; overflow: hidden;
+}
+.newsletter-card::before {
+  content: '';
+  position: absolute; top: -80px; right: 100px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(27,79,227,.35), transparent 70%);
+  pointer-events: none;
+}
+.nl-eyebrow {
+  font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 16px;
+}
+.nl-h {
+  font-family: 'DM Serif Display', serif;
+  font-size: 34px; color: #fff; line-height: 1.1; letter-spacing: -.4px;
+  margin-bottom: 14px;
+}
+.nl-sub {
+  font-size: 15px; color: rgba(255,255,255,.55); line-height: 1.6; font-weight: 500;
+}
+.nl-form {
+  display: flex; flex-direction: column; gap: 12px;
+}
+.nl-input {
+  background: rgba(255,255,255,.08);
+  border: 1.5px solid rgba(255,255,255,.12);
+  border-radius: 11px;
+  padding: 14px 18px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px; font-weight: 500;
+  color: #fff;
+  outline: none;
+  transition: border-color .2s;
+  width: 100%;
+}
+.nl-input::placeholder { color: rgba(255,255,255,.3); }
+.nl-input:focus { border-color: var(--blue); }
+.nl-btn {
+  background: var(--blue); color: #fff;
+  border: none; border-radius: 11px;
+  padding: 14px 24px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14.5px; font-weight: 700;
+  cursor: pointer; width: 100%;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background .2s;
+}
+.nl-btn:hover { background: var(--blue-deep); }
+.nl-note {
+  font-size: 11.5px; color: rgba(255,255,255,.3); font-weight: 500;
+  text-align: center;
+}
+
+/* ══════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════ */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 40px 24px;
+  background: var(--white);
+}
+.footer-inner {
+  max-width: var(--max); margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 20px;
+}
+.footer-brand {
+  display: flex; align-items: center; gap: 10px;
+}
+.footer-av {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--blue); color: #fff;
+  font-weight: 800; font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+}
+.footer-name { font-weight: 800; font-size: 14px; }
+.footer-copy { font-size: 12px; color: var(--grey); margin-top: 2px; }
+.footer-links {
+  display: flex; gap: 20px;
+}
+.footer-links a {
+  font-size: 13px; font-weight: 600; color: var(--grey);
+  transition: color .2s;
+}
+.footer-links a:hover { color: var(--blue); }
+
+/* ══════════════════════════════════════════════
+   ARTICLE PAGE
+══════════════════════════════════════════════ */
+.article-page { display: none; }
+.article-page.visible { display: block; }
+.home-page.hidden { display: none; }
+
+.article-hero {
+  margin-top: var(--nav-h);
+  background: var(--ink);
+  padding: 64px 24px 56px;
+}
+.article-hero-inner {
+  max-width: 760px; margin: 0 auto;
+}
+.article-day-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--blue); background: rgba(27,79,227,.15);
+  padding: 5px 13px; border-radius: 6px;
+  margin-bottom: 20px;
+}
+.article-h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(30px, 4vw, 46px);
+  color: #fff; line-height: 1.1; letter-spacing: -.5px;
+  margin-bottom: 18px;
+}
+.article-h1 em { color: var(--blue); font-style: italic; }
+.article-subtitle {
+  font-size: 17px; color: rgba(255,255,255,.55); line-height: 1.6; font-weight: 500;
+  margin-bottom: 28px; max-width: 640px;
+}
+.article-byline {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 13px; color: rgba(255,255,255,.4); font-weight: 600;
+}
+.article-byline-av {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--blue); color: #fff;
+  font-weight: 800; font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+}
+.article-byline-name { color: rgba(255,255,255,.75); }
+
+.article-body {
+  max-width: 760px; margin: 0 auto;
+  padding: 56px 24px 80px;
+}
+.article-body h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px; color: var(--ink); margin: 48px 0 16px;
+  letter-spacing: -.3px; line-height: 1.2;
+}
+.article-body h3 {
+  font-weight: 800; font-size: 18px; color: var(--ink);
+  margin: 32px 0 12px;
+}
+.article-body p {
+  font-size: 16.5px; color: var(--ink-mid); line-height: 1.75; margin-bottom: 20px;
+  font-weight: 450;
+}
+.article-body ul, .article-body ol {
+  padding-left: 24px; margin-bottom: 24px;
+}
+.article-body li {
+  font-size: 16px; color: var(--ink-mid); line-height: 1.75; margin-bottom: 8px;
+  font-weight: 450;
+}
+.article-callout {
+  background: var(--blue-pale);
+  border-left: 4px solid var(--blue);
+  border-radius: 0 12px 12px 0;
+  padding: 20px 24px;
+  margin: 32px 0;
+}
+.article-callout p {
+  margin: 0; font-size: 16px; color: var(--ink);
+  font-weight: 600 !important; line-height: 1.6 !important;
+}
+.article-stat-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 36px 0;
+}
+.astat {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 18px; text-align: center;
+}
+.astat-n {
+  font-family: 'DM Serif Display', serif;
+  font-size: 38px; color: var(--blue); line-height: 1;
+}
+.astat-l {
+  font-size: 12px; font-weight: 600; color: var(--grey); margin-top: 6px; line-height: 1.4;
+}
+.article-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 700; color: var(--blue);
+  margin-bottom: 28px; cursor: pointer;
+}
+.article-back:hover { text-decoration: underline; }
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════ */
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px 50px; }
+  .hero-card { max-width: 420px; }
+  .featured-grid { grid-template-columns: 1fr; }
+  .post-card.featured { grid-column: 1; grid-template-columns: 1fr; }
+  .series-grid { grid-template-columns: repeat(4, 1fr); }
+  .pillars-grid { grid-template-columns: repeat(3, 1fr); }
+  .pillars-intro { grid-template-columns: 1fr; }
+  .newsletter-card { grid-template-columns: 1fr; padding: 36px 28px; }
+}
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .series-grid { grid-template-columns: repeat(2, 1fr); }
+  .pillars-grid { grid-template-columns: 1fr 1fr; }
+  .article-stat-row { grid-template-columns: 1fr; }
+}
+
+/* ══════════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fadeUp .5s ease both;
+}
+.fade-up-2 { animation-delay: .08s; }
+.fade-up-3 { animation-delay: .16s; }
+.fade-up-4 { animation-delay: .24s; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="showHome()">
+      <div class="nav-avatar">SK</div>
+      <div>
+        <div class="nav-name">Srikanth K.</div>
+        <div class="nav-tagline">Enterprise AI OS Architect</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showHome()" class="active" id="nav-home">Home</a></li>
+      <li><a href="#series">14-Day Series</a></li>
+      <li><a href="#pillars">Framework</a></li>
+      <li><a href="https://linkedin.com/in/s-agi" target="_blank">LinkedIn</a></li>
+      <li><a href="https://sk4all.substack.com" target="_blank">Substack</a></li>
+      <li><a class="nav-cta" href="https://linkedin.com/in/s-agi" target="_blank">Let's Talk →</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════════════ -->
+<div class="home-page" id="homePage">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow fade-up">Enterprise AI Operating System Series</div>
+      <h1 class="hero-h1 fade-up fade-up-2">
+        Everyone is building AI.<br>
+        <em>Almost nobody is managing it.</em>
+      </h1>
+      <p class="hero-sub fade-up fade-up-3">
+        The next wave of enterprise AI success won't come from better models — it'll come from better governance, security, cost control, and agent management. That's what this series is about.
+      </p>
+      <div class="hero-actions fade-up fade-up-4">
+        <a class="btn-primary" href="#series">Read the Series →</a>
+        <a class="btn-secondary" href="https://sk4all.substack.com" target="_blank">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4H4zM4 12h16M4 20l8-8 8 8"/></svg>
+          Subscribe on Substack
+        </a>
+      </div>
+    </div>
+    <div class="hero-card fade-up fade-up-3">
+      <div class="hcard-avatar">SK</div>
+      <div class="hcard-name">Srikanth K.</div>
+      <div class="hcard-role">Enterprise AI OS Architect<br>AI Transformation Leader · Agentic AI · AI FinOps</div>
+      <div class="hcard-divider"></div>
+      <div class="hcard-stats">
+        <div class="hstat">
+          <div class="hstat-n">14</div>
+          <div class="hstat-l">Part Series</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-n">7</div>
+          <div class="hstat-l">AI OS Layers</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-n">5</div>
+          <div class="hstat-l">Core Problems</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-n">∞</div>
+          <div class="hstat-l">ROI Potential</div>
+        </div>
+      </div>
+      <div class="hcard-links">
+        <a class="hcard-link" href="https://linkedin.com/in/s-agi" target="_blank">LinkedIn</a>
+        <a class="hcard-link" href="https://sk4all.substack.com" target="_blank">Substack</a>
+        <a class="hcard-link solid" href="https://linkedin.com/in/s-agi" target="_blank">Let's Talk</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERIES TICKER -->
+  <div class="series-strip">
+    <div class="series-inner">
+      <div class="series-label">14-Day Series</div>
+      <div class="series-ticker">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED POSTS -->
+  <div class="section-wrap">
+    <div class="section-head">
+      <div class="section-title">Latest Posts</div>
+      <a class="section-all" href="#series">View all 14 days →</a>
+    </div>
+
+    <div class="featured-grid">
+
+      <!-- Featured: Day 1 -->
+      <div class="post-card featured" onclick="openArticle('day1')">
+        <div>
+          <div class="post-day-badge">Day 1 · Published</div>
+          <div class="post-title">AI Security Used to Be an IT Problem.<br>Now It's a Board-Level Decision.</div>
+          <p class="post-excerpt">In the next 12 months, the risk won't come from the model — it'll come from how AI plugs into your business. Agentic desktops, AI marketplaces, and shadow deployments have opened entirely new attack surfaces that your security stack wasn't built for.</p>
+          <div class="post-tags">
+            <span class="tag">AI Security</span>
+            <span class="tag">Enterprise AI</span>
+            <span class="tag">Board Strategy</span>
+            <span class="tag">AI Governance</span>
+          </div>
+          <div class="post-meta">
+            <span>Srikanth K.</span>
+            <span class="post-meta-dot"></span>
+            <span>June 6, 2026</span>
+            <span class="post-meta-dot"></span>
+            <span>8 min read</span>
+          </div>
+        </div>
+        <div class="feat-visual">
+          <div class="feat-visual-title">Key Stat</div>
+          <div class="feat-stat">$4.4M</div>
+          <div class="feat-stat-label">Average cost of an enterprise data breach — IBM 2024</div>
+          <div class="feat-divider"></div>
+          <div class="feat-pills">
+            <div class="feat-pill"><span class="feat-pill-dot"></span>Agentic desktops = new attack surface</div>
+            <div class="feat-pill"><span class="feat-pill-dot"></span>Shadow AI = invisible risk</div>
+            <div class="feat-pill"><span class="feat-pill-dot"></span>80% of execs: AI will increase risk</div>
+            <div class="feat-pill"><span class="feat-pill-dot"></span>Security must be layer 1 of your AI OS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 0 -->
+      <div class="post-card" onclick="openArticle('day0')">
+        <div class="post-day-badge">Day 0 · Launch</div>
+        <div class="post-title">The Enterprise AI Conversation Is About to Change</div>
+        <p class="post-excerpt">For 24 months, organizations asked "which model should we use?" The next 24 months will be about governance, security, cost control, and agent management. Welcome to the AI OS era.</p>
+        <div class="post-tags">
+          <span class="tag">AI OS</span>
+          <span class="tag">Strategy</span>
+          <span class="tag">Enterprise</span>
+        </div>
+        <div class="post-meta">
+          <span>Srikanth K.</span>
+          <span class="post-meta-dot"></span>
+          <span>June 5, 2026</span>
+          <span class="post-meta-dot"></span>
+          <span>5 min read</span>
+        </div>
+      </div>
+
+      <!-- Day 2 — Coming soon -->
+      <div class="post-card" style="opacity:.65; cursor:default;">
+        <div class="post-day-badge">Day 2 · Coming Soon</div>
+        <div class="post-title">The Hidden Cost of Enterprise AI</div>
+        <p class="post-excerpt">Everyone budgets for AI. Almost nobody budgets for managing AI. The iceberg below the surface — security, governance, compliance, AI FinOps, identity, auditability — is where the real cost lives.</p>
+        <div class="post-tags">
+          <span class="tag">AI FinOps</span>
+          <span class="tag">Hidden Costs</span>
+          <span class="tag">Governance</span>
+        </div>
+        <div class="post-meta">
+          <span>Srikanth K.</span>
+          <span class="post-meta-dot"></span>
+          <span>Coming Next</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 14-DAY SERIES GRID -->
+  <div class="section-wrap" id="series">
+    <div class="section-head">
+      <div class="section-title">The 14-Day Enterprise AI OS Series</div>
+    </div>
+    <div class="series-grid" id="seriesGrid"></div>
+  </div>
+
+  <!-- PILLARS SECTION -->
+  <div class="pillars-section" id="pillars">
+    <div class="pillars-inner">
+      <div class="pillars-intro">
+        <div class="pillars-intro-text">
+          <div class="pillars-kicker">The AI OS Framework</div>
+          <h2 class="pillars-h">The 5 Core Problems Every Enterprise Must Solve</h2>
+          <p class="pillars-p">
+            Most organizations are deploying AI without a management layer. The result: exploding costs, invisible risk, and governance gaps that auditors (and breaches) will expose. These are the five problems the Enterprise AI Operating System is designed to solve.
+          </p>
+        </div>
+        <div class="pillars-quote">
+          <div class="pq-text">AI will transform every business. But governance, security, and cost control will determine who wins.</div>
+          <div class="pq-attr">— Srikanth K., Enterprise AI OS Architect</div>
+        </div>
+      </div>
+      <div class="pillars-grid" id="pillarsGrid"></div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="newsletter-card">
+      <div>
+        <div class="nl-eyebrow">Substack Newsletter</div>
+        <h2 class="nl-h">Get the full Enterprise AI OS series — in your inbox.</h2>
+        <p class="nl-sub">14 deep-dives on governance, security, AI FinOps, agent management, and compliance. For executives and architects who are done experimenting and ready to operationalize AI.</p>
+      </div>
+      <div class="nl-form">
+        <input class="nl-input" type="email" placeholder="your@company.com">
+        <button class="nl-btn" onclick="window.open('https://sk4all.substack.com','_blank')">
+          Subscribe on Substack
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <div class="nl-note">Free · No spam · Unsubscribe any time</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-av">SK</div>
+        <div>
+          <div class="footer-name">Srikanth K.</div>
+          <div class="footer-copy">Enterprise AI OS Architect · © 2026</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://linkedin.com/in/s-agi" target="_blank">LinkedIn</a>
+        <a href="https://sk4all.substack.com" target="_blank">Substack</a>
+        <a href="mailto:hello@sk4all.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /home-page -->
+
+<!-- ══════════════════════════════════════════════
+     ARTICLE PAGE
+══════════════════════════════════════════════ -->
+<div class="article-page" id="articlePage">
+
+  <div class="article-hero">
+    <div class="article-hero-inner">
+      <div class="article-day-badge" id="artBadge">Day 1</div>
+      <h1 class="article-h1" id="artTitle">Title</h1>
+      <p class="article-subtitle" id="artSubtitle">Subtitle</p>
+      <div class="article-byline">
+        <div class="article-byline-av">SK</div>
+        <div>
+          <span class="article-byline-name">Srikanth K.</span>
+          &nbsp;·&nbsp; <span id="artDate">June 6, 2026</span>
+          &nbsp;·&nbsp; <span id="artRead">8 min read</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="article-body" id="artBody">
+    <div class="article-back" onclick="showHome()">← Back to all posts</div>
+  </div>
+
+</div><!-- /article-page -->
+
+<script>
+/* ══════════════════════════════════════════════
+   DATA
+══════════════════════════════════════════════ */
+const SERIES = [
+  { day: 0, title: 'The Enterprise AI Conversation Is About to Change', done: true },
+  { day: 1, title: 'Why AI Security Is Becoming a Board-Level Discussion', done: true, active: true },
+  { day: 2, title: 'The Hidden Cost of Enterprise AI' },
+  { day: 3, title: 'AI FinOps: How to Stop AI Spend from Exploding' },
+  { day: 4, title: 'Shadow AI: The Risk Most Organizations Underestimate' },
+  { day: 5, title: 'Why AI Governance Is Becoming Mandatory' },
+  { day: 6, title: 'What an Enterprise AI Operating System Actually Is' },
+  { day: 7, title: 'Managing AI Agents at Scale' },
+  { day: 8, title: 'Identity, Access & AI Security' },
+  { day: 9, title: 'Enterprise Architecture for AI' },
+  { day: 10, title: 'Measuring Real AI ROI' },
+  { day: 11, title: 'AI Strategy for Startups' },
+  { day: 12, title: 'AI Strategy for Mid-Market Organizations' },
+  { day: 13, title: 'AI Strategy for Large Enterprises' },
+  { day: 14, title: 'The Future of Enterprise AI Operating Systems' },
+];
+
+const PILLARS = [
+  {
+    name: 'Security',
+    desc: 'Protect data, systems, and IP from agentic threats and shadow AI deployments.',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  },
+  {
+    name: 'Cost Control',
+    desc: 'Apply AI FinOps to manage runaway spend, optimize ROI, and allocate AI budgets.',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M9 9h4.5a2.5 2.5 0 0 1 0 5H9"/></svg>`,
+  },
+  {
+    name: 'Governance',
+    desc: 'Set policies, guardrails, and accountability structures for AI-powered decisions.',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+  },
+  {
+    name: 'Compliance',
+    desc: 'Meet GDPR, SOC2, HIPAA, and industry-specific regulatory requirements for AI.',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>`,
+  },
+  {
+    name: 'Agent Management',
+    desc: 'Operate, monitor, and scale thousands of AI agents with full observability.',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/><path d="M12 21v-4"/></svg>`,
+  },
+];
+
+/* ══════════════════════════════════════════════
+   RENDER SERIES GRID
+══════════════════════════════════════════════ */
+function renderSeries() {
+  const grid = document.getElementById('seriesGrid');
+  grid.innerHTML = SERIES.map(s => `
+    <div class="series-card ${s.done ? 'done' : ''} ${s.active ? 'active' : ''}"
+         onclick="${s.done ? `openArticle('day${s.day}')` : 'void(0)'}">
+      <div class="sc-day">Day ${s.day}</div>
+      <div class="sc-title">${s.title}</div>
+    </div>
+  `).join('');
+}
+
+/* ══════════════════════════════════════════════
+   RENDER PILLARS
+══════════════════════════════════════════════ */
+function renderPillars() {
+  const grid = document.getElementById('pillarsGrid');
+  grid.innerHTML = PILLARS.map(p => `
+    <div class="pillar-card">
+      <div class="pillar-icon">${p.icon}</div>
+      <div class="pillar-name">${p.name}</div>
+      <div class="pillar-desc">${p.desc}</div>
+    </div>
+  `).join('');
+}
+
+/* ══════════════════════════════════════════════
+   RENDER TICKER
+══════════════════════════════════════════════ */
+function renderTicker() {
+  const track = document.getElementById('tickerTrack');
+  const items = SERIES.map(s => `
+    <span class="ticker-item">
+      <span class="ticker-dot"></span>
+      Day ${s.day}: ${s.title}
+    </span>
+  `).join('');
+  // Duplicate for seamless loop
+  track.innerHTML = items + items;
+}
+
+/* ══════════════════════════════════════════════
+   ARTICLES CONTENT
+══════════════════════════════════════════════ */
+const ARTICLES = {
+  day0: {
+    badge: 'Day 0 · Launch Post',
+    title: 'The Enterprise AI Conversation<br>Is About to <em>Change</em>',
+    subtitle: 'For 24 months, organizations asked which model to use. The next 24 months will be about who governs, secures, and manages AI at scale.',
+    date: 'June 5, 2026',
+    read: '5 min read',
+    body: `
+      <div class="article-back" onclick="showHome()">← Back to all posts</div>
+      <h2>The Question Is Changing</h2>
+      <p>For the last 24 months, every enterprise conversation about AI has started the same way: <strong>Which model should we use?</strong> GPT-4? Claude? Gemini? Should we fine-tune? Should we build RAG? Which copilot gets the budget?</p>
+      <p>That question is almost answered. Most enterprises have picked a model (or three). The pilots have run. The proof-of-concepts have either moved to production or died in the lab.</p>
+      <div class="article-callout"><p>The next question — the harder question — is already being asked in board rooms: How do we securely govern thousands of AI-powered decisions happening every minute across our organization?</p></div>
+      <h2>The New Battleground</h2>
+      <p>The winners of the next AI wave won't be the companies with the best models. They'll be the companies that build the best <strong>management layer</strong> around their AI — what I call the Enterprise AI Operating System.</p>
+      <p>An Enterprise AI OS is the governance, security, cost control, and operational infrastructure that makes AI safe to run at scale. It's the difference between an AI pilot and an AI operation.</p>
+      <div class="article-stat-row">
+        <div class="astat"><div class="astat-n">80%</div><div class="astat-l">of executives say AI will significantly increase operational risk</div></div>
+        <div class="astat"><div class="astat-n">67%</div><div class="astat-l">expect AI to require entirely new governance frameworks within 24 months</div></div>
+        <div class="astat"><div class="astat-n">$4.4M</div><div class="astat-l">average cost of a data breach for large enterprises — IBM 2024</div></div>
+      </div>
+      <h2>What This Series Is About</h2>
+      <p>Over the next 14 days, I'm going to break down every layer of the Enterprise AI Operating System — from security and governance to AI FinOps, agent management, compliance, and the architecture that ties it all together.</p>
+      <p>Each post will focus on a real problem that real enterprises are facing right now, with data, frameworks, and actionable guidance for leaders who are done experimenting and ready to operate.</p>
+      <h2>Who This Is For</h2>
+      <p>This series is written for founders, CEOs, CTOs, CIOs, and CDOs who are responsible for making AI work at scale — not just launching pilots, but running AI operations that are secure, governed, auditable, and financially sustainable.</p>
+      <div class="article-callout"><p>If you're preparing for the next wave of AI, let's talk about building your Enterprise AI Operating System.</p></div>
+    `
+  },
+  day1: {
+    badge: 'Day 1 · AI Security',
+    title: 'AI Security Used to Be an IT Problem.<br><em>Now It\'s a Board-Level Decision.</em>',
+    subtitle: 'In the next 12 months, the risk won\'t come from the model — it\'ll come from how AI plugs into your business.',
+    date: 'June 6, 2026',
+    read: '8 min read',
+    body: `
+      <div class="article-back" onclick="showHome()">← Back to all posts</div>
+      <h2>The Attack Surface Just Got Bigger</h2>
+      <p>Five years ago, your CISO knew exactly where the perimeter was. Firewalls, endpoints, identity providers, API gateways. Complicated, but understood.</p>
+      <p>Then enterprise AI arrived — and opened four new doors into your environment that most security teams weren't built to handle.</p>
+      <div class="article-stat-row">
+        <div class="astat"><div class="astat-n">$4.4M</div><div class="astat-l">Average enterprise data breach cost — IBM 2024</div></div>
+        <div class="astat"><div class="astat-n">80%</div><div class="astat-l">of executives say AI will significantly increase operational risk — PwC 2024</div></div>
+        <div class="astat"><div class="astat-n">68%</div><div class="astat-l">of organizations allow AI tool usage without formal policy — Deloitte 2024</div></div>
+      </div>
+      <h2>The Four New Doors</h2>
+      <h3>1. Agentic Desktops</h3>
+      <p>AI agents that can read your files, send emails, browse the web, and execute code on behalf of employees. Each one is an autonomous actor with access to your most sensitive systems — and most enterprises have zero visibility into what they're doing.</p>
+      <h3>2. AI Marketplaces</h3>
+      <p>Pre-built agents that can be installed in minutes — often by individual employees without IT review. This is the new shadow IT, except instead of a SaaS subscription, it's an autonomous system with API access to your core platforms.</p>
+      <h3>3. Shadow AI</h3>
+      <p>Employees using consumer AI tools (ChatGPT, Claude, Gemini) to process sensitive business data — contracts, financials, customer records — without any governance, logging, or data residency controls.</p>
+      <h3>4. LLM APIs in Production</h3>
+      <p>Development teams wiring LLM APIs directly into customer-facing applications, with prompt injection vulnerabilities, hallucination risks, and data leakage paths that traditional AppSec tooling doesn't catch.</p>
+      <div class="article-callout"><p>The question isn't whether your organization is exposed. It's whether you have visibility into the exposure you already have.</p></div>
+      <h2>Why This Is Now a Board Problem</h2>
+      <p>Three things have changed in the last 18 months that have moved AI security from the IT agenda to the board agenda:</p>
+      <ul>
+        <li><strong>Regulatory pressure:</strong> EU AI Act, NIST AI RMF, and sector-specific requirements (HIPAA, SOC2) are now being interpreted to cover AI-specific risks. Boards are personally liable.</li>
+        <li><strong>Breach surface:</strong> An agentic AI with access to your CRM, email, and file system is a potential data exfiltration vector at a scale that traditional DLP was never designed to handle.</li>
+        <li><strong>Reputational risk:</strong> A single AI-driven data leak or hallucination-driven compliance failure can cause more brand damage than a traditional breach.</li>
+      </ul>
+      <h2>What Security Layer 1 of Your AI OS Looks Like</h2>
+      <p>The Enterprise AI Operating System starts with security as its foundation. That means:</p>
+      <ul>
+        <li><strong>AI-specific identity and access management</strong> — who (and which agents) can access what, with full audit trails</li>
+        <li><strong>Agent observability</strong> — real-time visibility into what every AI agent is doing, with anomaly detection</li>
+        <li><strong>Data classification enforcement</strong> — preventing sensitive data from reaching AI systems that aren't cleared to process it</li>
+        <li><strong>Shadow AI discovery</strong> — continuous scanning for unauthorized AI tool usage across the organization</li>
+        <li><strong>Incident response playbooks</strong> — what happens when an AI agent behaves unexpectedly or causes a data event</li>
+      </ul>
+      <div class="article-callout"><p>AI security isn't a technology problem. It's an organizational design problem. The organizations that solve it first will have a durable competitive advantage.</p></div>
+      <h2>The Action for This Week</h2>
+      <p>If you're a CTO, CIO, or CISO, the single most important thing you can do right now is answer this question honestly: <em>Do I know every AI agent and AI tool that is currently active in my organization, and do I know what data each one has access to?</em></p>
+      <p>If the answer is no — or even "mostly" — you have a shadow AI problem, and it's already a board-level risk.</p>
+      <p>Tomorrow: The Hidden Cost of Enterprise AI — the iceberg below the surface that most organizations never budget for.</p>
+    `
+  }
+};
+
+/* ══════════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════════ */
+function openArticle(id) {
+  const a = ARTICLES[id];
+  if (!a) return;
+  document.getElementById('artBadge').textContent = a.badge;
+  document.getElementById('artTitle').innerHTML = a.title;
+  document.getElementById('artSubtitle').textContent = a.subtitle;
+  document.getElementById('artDate').textContent = a.date;
+  document.getElementById('artRead').textContent = a.read;
+  document.getElementById('artBody').innerHTML = a.body;
+
+  document.getElementById('homePage').classList.add('hidden');
+  document.getElementById('articlePage').classList.add('visible');
+  window.scrollTo(0, 0);
+}
+
+function showHome() {
+  document.getElementById('homePage').classList.remove('hidden');
+  document.getElementById('articlePage').classList.remove('visible');
+  window.scrollTo(0, 0);
+}
+
+/* ══════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════ */
+renderSeries();
+renderPillars();
+renderTicker();
+</script>
+</body>
+</html>
